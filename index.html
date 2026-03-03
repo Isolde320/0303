@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指針時鐘與日期</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2c3e50;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .clock-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        .date {
+            color: #ecf0f1;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 10px solid #ecf0f1;
+            border-radius: 50%;
+            position: relative;
+            background-color: #34495e;
+            background-image: url('file:///D:/1113211033/20260303.jpg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transform: rotate(var(--rotation));
+            font-size: 24px;
+            font-weight: bold;
+            color: #ecf0f1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8);
+            padding-top: 10px;
+            box-sizing: border-box;
+        }
+        .number span {
+            display: inline-block;
+            transform: rotate(calc(var(--rotation) * -1));
+        }
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+            transform: translateX(-50%) rotate(0deg);
+        }
+        .hour {
+            width: 8px;
+            height: 70px;
+            background-color: #ecf0f1;
+            z-index: 5;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .minute {
+            width: 6px;
+            height: 100px;
+            background-color: #bdc3c7;
+            z-index: 6;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .second {
+            width: 4px;
+            height: 120px;
+            background-color: #e74c3c;
+            z-index: 7;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .center-dot {
+            width: 16px;
+            height: 16px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 8;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="date" id="date-display"></div>
+        <div class="clock">
+            <div class="number" style="--rotation: 30deg;"><span>1</span></div>
+            <div class="number" style="--rotation: 60deg;"><span>2</span></div>
+            <div class="number" style="--rotation: 90deg;"><span>3</span></div>
+            <div class="number" style="--rotation: 120deg;"><span>4</span></div>
+            <div class="number" style="--rotation: 150deg;"><span>5</span></div>
+            <div class="number" style="--rotation: 180deg;"><span>6</span></div>
+            <div class="number" style="--rotation: 210deg;"><span>7</span></div>
+            <div class="number" style="--rotation: 240deg;"><span>8</span></div>
+            <div class="number" style="--rotation: 270deg;"><span>9</span></div>
+            <div class="number" style="--rotation: 300deg;"><span>10</span></div>
+            <div class="number" style="--rotation: 330deg;"><span>11</span></div>
+            <div class="number" style="--rotation: 360deg;"><span>12</span></div>
+
+            <div class="hand hour" id="hour-hand"></div>
+            <div class="hand minute" id="minute-hand"></div>
+            <div class="hand second" id="second-hand"></div>
+            <div class="center-dot"></div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            document.getElementById('date-display').innerText = `${year} / ${month} / ${day}`;
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secondDeg = (seconds / 60) * 360;
+            const minuteDeg = ((minutes + seconds / 60) / 60) * 360;
+            const hourDeg = ((hours % 12 + minutes / 60) / 12) * 360;
+
+            document.getElementById('second-hand').style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+            document.getElementById('minute-hand').style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+            document.getElementById('hour-hand').style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
